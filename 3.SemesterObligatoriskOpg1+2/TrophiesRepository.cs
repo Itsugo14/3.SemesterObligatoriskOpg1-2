@@ -14,6 +14,7 @@ public class TrophiesRepository
             new Trophy(4, "Længdespring", 1976),
             new Trophy(5, "HotdogSpisning", 1987)
         };
+        nextId = 6;
     }
 
     public List<Trophy> Get(int? year = null, bool sortByCompetition = false, bool sortByYear = false)
@@ -39,17 +40,19 @@ public class TrophiesRepository
 
     public Trophy GetById(int? id)
     {
-        var trophy = trophies.FirstOrDefault(t => t.Id == id);
         if (id == null)
         {
             throw new KeyNotFoundException("The given Trophy Id could not be found");
         }
-        else
+
+        var trophy = trophies.FirstOrDefault(t => t.Id == id);
+        if (trophy == null)
         {
-            Console.WriteLine($"Trophy found: Id = {id}");
+            throw new KeyNotFoundException("The given Trophy Id could not be found");
         }
 
-        return trophy = new Trophy(trophy);
+        Console.WriteLine($"Trophy found: Id = {id}");
+        return new Trophy(trophy);
     }
 
     public Trophy Add(Trophy trophy)
