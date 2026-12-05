@@ -10,6 +10,15 @@
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "stopAtEntry": false
+        },
+        {
+            "name": "Python: Run trophy web app",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/web_server.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
         }
     ]
 }

@@ -11,7 +11,8 @@
                 "-q",
                 "main.py",
                 "trophy.py",
-                "trophies_repository.py"
+                "trophies_repository.py",
+                "web_server.py"
             ],
             "problemMatcher": [],
             "group": {
@@ -25,6 +26,15 @@
             "type": "process",
             "args": [
                 "main.py"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "run web",
+            "command": "${command:python.interpreterPath}",
+            "type": "process",
+            "args": [
+                "web_server.py"
             ],
             "problemMatcher": []
         },
