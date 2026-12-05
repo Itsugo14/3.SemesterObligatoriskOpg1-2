@@ -3,13 +3,17 @@
     "tasks": [
         {
             "label": "build",
-            "command": "dotnet",
+            "command": "${command:python.interpreterPath}",
             "type": "process",
             "args": [
-                "build",
-                "${workspaceFolder}/3.SemesterObligatoriskOpg1+2.sln"
+                "-m",
+                "compileall",
+                "-q",
+                "main.py",
+                "trophy.py",
+                "trophies_repository.py"
             ],
-            "problemMatcher": "$msCompile",
+            "problemMatcher": [],
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -17,14 +21,25 @@
         },
         {
             "label": "run",
-            "command": "dotnet",
+            "command": "${command:python.interpreterPath}",
             "type": "process",
             "args": [
-                "run",
-                "--project",
-                "${workspaceFolder}/3.SemesterObligatoriskOpg1+2/3.SemesterObligatoriskOpg1+2.csproj"
+                "main.py"
             ],
-            "problemMatcher": "$msCompile"
+            "problemMatcher": []
+        },
+        {
+            "label": "test",
+            "command": "${command:python.interpreterPath}",
+            "type": "process",
+            "args": [
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "tests"
+            ],
+            "problemMatcher": []
         }
     ]
 }

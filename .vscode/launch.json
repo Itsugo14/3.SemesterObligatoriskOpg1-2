@@ -2,11 +2,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": ".NET: Run trophies app",
-            "type": "coreclr",
+            "name": "Python: Run trophies app",
+            "type": "debugpy",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/3.SemesterObligatoriskOpg1+2/bin/Debug/net8.0/3.SemesterObligatoriskOpg1+2.dll",
+            "program": "${workspaceFolder}/main.py",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "stopAtEntry": false
